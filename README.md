@@ -46,8 +46,8 @@ Fitur AJAX tidak berjalan jika `index.html` dibuka langsung (`file://`). Gunakan
 3. **GitHub Pages**: Settings → Pages → Branch `main` / root
 
 ## Tautan
-- Website: _isi link GitHub Pages_
-- Video tutorial: _isi link YouTube Unlisted / Google Drive_
+- Website: [Github Pages](https://rakitpc.github.io/InfoBeasiswaMahasiswa/)
+- Video tutorial: [Video](https://drive.google.com/file/d/1RFb-kUf1_QGJSAjHe2pIpxUauYL2570Q/view?usp=sharing)
 
 ## Screenshot
 _Tambahkan screenshot ke folder `img/` lalu tampilkan di sini:_
