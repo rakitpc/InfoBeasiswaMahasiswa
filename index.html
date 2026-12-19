@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfoBeasiswa — Informasi Beasiswa Mahasiswa</title>
+  <meta name="description" content="Informasi beasiswa mahasiswa: jenis, persyaratan, jadwal, dokumen, dan pendaftaran minat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#beranda">InfoBeasiswa</a>
+    <button id="menu-toggle" aria-label="Buka menu">Menu</button>
+    <nav id="nav" aria-label="Navigasi utama">
+      <a href="#beasiswa">Beasiswa</a>
+      <a href="#jadwal">Jadwal</a>
+      <a href="#dokumen">Dokumen</a>
+      <a href="#daftar">Daftar Minat</a>
+      <a href="#pendaftar">Data Pendaftar</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="beranda" class="hero">
+      <div class="hero-teks">
+        <h1>Cari beasiswa yang cocok untuk kuliahmu</h1>
+        <p>Lihat syarat, jadwal, dan dokumen setiap beasiswa, lalu catat minatmu dalam satu halaman.</p>
+        <p class="hero-angka"><strong id="jumlah-beasiswa">0</strong> beasiswa terdata, <strong id="jumlah-dibuka">0</strong> sedang dibuka.</p>
+        <a class="btn" href="#beasiswa">Lihat daftar beasiswa</a>
+      </div>
+      <aside class="hero-panel" aria-label="Beasiswa yang sedang dibuka">
+        <h2>Sedang dibuka</h2>
+        <ul id="hero-dibuka"><li>Memuat data…</li></ul>
+      </aside>
+    </section>
+
+    <section id="beasiswa" class="bagian">
+      <h2>Daftar Beasiswa</h2>
+      <div class="filter">
+        <label for="cari">Cari nama beasiswa</label>
+        <input type="text" id="cari" placeholder="Ketik, misalnya: KIP">
+        <label for="filter-kategori">Kategori</label>
+        <select id="filter-kategori">
+          <option value="">Semua</option><option>Pemerintah</option><option>Swasta</option><option>BUMN</option><option>Kampus</option>
+        </select>
+        <button type="button" id="btn-reset" class="btn kecil">Reset</button>
+      </div>
+      <p id="status-data" class="status" role="status">Memuat data…</p>
+      <div id="daftar-beasiswa" class="grid"></div>
+      <p id="kosong" class="status" hidden>Tidak ada beasiswa yang cocok. Ubah kata kunci atau kategori.</p>
+    </section>
+
+    <section id="jadwal" class="bagian alt">
+      <h2>Jadwal Pendaftaran</h2>
+      <p class="catatan">Periode pada tabel ini adalah contoh untuk simulasi. Cek situs resmi penyelenggara sebelum mendaftar.</p>
+      <div class="tabel-wrap">
+        <table>
+          <thead><tr><th>Beasiswa</th><th>Dibuka</th><th>Ditutup</th><th>Status</th></tr></thead>
+          <tbody id="tbody-jadwal"><tr><td colspan="4">Memuat data…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="dokumen" class="bagian">
+      <h2>Checklist Dokumen</h2>
+      <p>Klik dokumen yang sudah kamu siapkan.</p>
+      <ul id="checklist" class="checklist">
+        <li class="cek">KTP / Kartu Keluarga</li>
+        <li class="cek">Transkrip nilai / KHS</li>
+        <li class="cek">Surat keterangan aktif kuliah</li>
+        <li class="cek">Surat rekomendasi dosen</li>
+        <li class="cek">Esai motivasi</li>
+        <li class="cek">Sertifikat prestasi / organisasi</li>
+        <li class="cek">Pas foto terbaru</li>
+      </ul>
+      <p><strong id="progress-dokumen">0 dari 7 dokumen siap</strong>
+        <button type="button" id="btn-reset-cek" class="btn kecil">Hapus semua centang</button></p>
+      <div class="bar"><div id="bar-isi"></div></div>
+    </section>
+
+    <section id="daftar" class="bagian alt">
+      <h2>Formulir Minat Beasiswa</h2>
+      <form id="form-minat" novalidate>
+        <div class="baris">
+          <div class="field"><label for="nama">Nama lengkap <span class="wajib">*</span></label>
+            <input id="nama" type="text" autocomplete="name"><small class="err" id="err-nama"></small></div>
+          <div class="field"><label for="nim">NIM <span class="wajib">*</span></label>
+            <input id="nim" type="text" inputmode="numeric" placeholder="12 digit angka"><small class="err" id="err-nim"></small></div>
+        </div>
+        <div class="baris">
+          <div class="field"><label for="email">Email <span class="wajib">*</span></label>
+            <input id="email" type="email" autocomplete="email"><small class="err" id="err-email"></small></div>
+          <div class="field"><label for="hp">Nomor HP <span class="wajib">*</span></label>
+            <input id="hp" type="tel" placeholder="08xxxxxxxxxx"><small class="err" id="err-hp"></small></div>
+        </div>
+        <div class="baris">
+          <div class="field"><label for="beasiswa">Pilihan beasiswa <span class="wajib">*</span></label>
+            <select id="beasiswa"><option value="">-- Pilih beasiswa --</option></select><small class="err" id="err-beasiswa"></small></div>
+          <div class="field"><label for="ipk">IPK terakhir <span class="wajib">*</span></label>
+            <input id="ipk" type="text" inputmode="decimal" placeholder="contoh: 3.45"><small class="err" id="err-ipk"></small></div>
+        </div>
+        <div class="field"><label for="alasan">Alasan mendaftar <span class="wajib">*</span> <span id="hitung">(0/200)</span></label>
+          <textarea id="alasan" rows="3" maxlength="200"></textarea><small class="err" id="err-alasan"></small></div>
+        <button type="submit" class="btn">Simpan data minat</button>
+      </form>
+    </section>
+
+    <section id="pendaftar" class="bagian">
+      <h2>Data Pendaftar <span id="jumlah-pendaftar" class="lencana">0</span></h2>
+      <div class="tabel-wrap">
+        <table>
+          <thead><tr><th>No</th><th>Nama</th><th>NIM</th><th>Beasiswa</th><th>IPK</th><th>Aksi</th></tr></thead>
+          <tbody id="tbody-pendaftar"></tbody>
+        </table>
+      </div>
+      <p class="catatan">Data disimpan di localStorage browser ini (simulasi, tanpa backend).</p>
+    </section>
+  </main>
+
+  <footer id="kontak">
+    <p><strong>InfoBeasiswa</strong> — proyek UAS Pemrograman Web 1, Universitas Pamulang Kampus Serang.</p>
+    <p>Dimas Daus Kasally · NIM 241091700010 · Absen 6 · <a href="mailto:contoh@email.com">contoh@email.com</a></p>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="js/script.js"></script>
+  <script src="js/jq.js"></script>
+</body>
+</html>
